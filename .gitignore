@@ -1,0 +1,6 @@
+raw/
+_t/
+einreichung/
+__pycache__/
+img/*.png
+.DS_Store
