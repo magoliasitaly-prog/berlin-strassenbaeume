@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Poster – Linden, Linden, Linden</title>
+<style>
+@page{size:594mm 841mm;margin:0}
+:root{--paper:#f9f8f5;--card:#fff;--ink:#191919;--ink2:#5f5f5f;--hair:#e4e1db;--axis:#c2c2c2;
+--linde:#008a17;--ahorn:#6a4ce2;--andere:#a39a8f;--leer:#efece6;
+--s1:#cce3fd;--s2:#9dc8f7;--s3:#6aabf1;--s4:#338ced;--s5:#2370cd;--s6:#0e3d7e;
+--o1:#fde6d6;--o2:#f8c09b;--o3:#f18a59;--o4:#d8652e;--o5:#a8461b;--o6:#6b2c0f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:594mm;height:841mm;padding:20mm 22mm 15mm;display:flex;flex-direction:column;gap:7mm;overflow:hidden}
+.kicker{font-size:15pt;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin:0 0 4mm}
+h1{font-size:74pt;line-height:1;letter-spacing:-.025em;margin:0;font-weight:820}
+h1 .l{color:var(--linde)}
+.dek{font-size:21pt;line-height:1.35;color:#333;margin:6mm 0 0;max-width:440mm}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:7mm}
+.tile{background:var(--card);border:1px solid var(--hair);border-radius:5mm;padding:5mm 6mm}
+.tile .v{font-size:50pt;font-weight:820;line-height:1;letter-spacing:-.02em}
+.tile .t{font-size:15.5pt;line-height:1.35;margin-top:3mm;color:#333}
+.row{display:grid;gap:9mm}
+.card{background:var(--card);border:1px solid var(--hair);border-radius:5mm;padding:5.5mm 7mm}
+h2{font-size:26pt;line-height:1.1;margin:0 0 3mm;letter-spacing:-.01em}
+.num{font-size:13pt;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);font-weight:650;margin:0 0 2mm}
+p{font-size:14.5pt;line-height:1.4;margin:0 0 3mm}
+.sub{font-size:13pt;color:var(--ink2);margin:0 0 4mm}
+.legend{display:flex;flex-wrap:wrap;gap:2mm 6mm;font-size:13pt;color:#333;margin-top:3mm;align-items:center}
+.sw{display:inline-block;width:5mm;height:5mm;border-radius:50%;vertical-align:-.5mm;margin-right:2mm}
+.sq{display:inline-block;width:8mm;height:4.5mm;border-radius:1mm;vertical-align:-.5mm;margin-right:1.5mm}
+svg{display:block;width:100%;height:auto}
+img{display:block;width:100%;height:auto}
+.maps{display:grid;grid-template-columns:1fr 1fr 1fr .9fr;gap:6mm}
+.maps h3{font-size:17pt;margin:0 0 1mm}
+.kiez{display:grid;grid-template-columns:1fr 1fr;gap:6mm;align-content:start}
+.kc{background:var(--card);border:1px solid var(--hair);border-radius:5mm;overflow:hidden;display:grid;grid-template-columns:58mm 1fr;align-items:start}.kc img{border-right:1px solid var(--hair)}
+.kc .b{padding:3mm 4mm}
+.kc .tag{font-size:11pt;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:0 0 1mm}
+.kc h3{font-size:17pt;margin:0}
+.kc .bz{font-size:12pt;color:var(--ink2);margin:1mm 0 2mm}
+.kc p{font-size:12pt;margin:0;line-height:1.35}
+.kc .big{font-size:22pt;font-weight:820}
+.callout{border-left:2mm solid var(--o4);background:#fff;padding:4mm 6mm;border-radius:0 4mm 4mm 0;font-size:16pt;line-height:1.4;margin-top:4mm}
+.foot{display:grid;grid-template-columns:2fr 1fr;gap:9mm;font-size:11.5pt;color:var(--ink2);line-height:1.45;margin-top:auto}
+.foot b{color:var(--ink)}
+.url{font-size:20pt;font-weight:750;color:var(--ink);word-break:break-all}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <p class="kicker">Datengeschichte · Berliner Straßenbäume · Daten abgerufen am {{abruf_datum}}</p>
+    <h1><span class="l">Linden, Linden, Linden.</span> Wie vielfältig sind Berlins Straßenbäume?</h1>
+    <p class="dek">{{baeume_gesamt}} Straßenbäume in 542 Planungsräumen: wo eine einzige Gattung dominiert, wo viele Bäume gleichzeitig alt werden – und warum sich der Bestand trotz vielfältigerer Neupflanzungen nur langsam ändert.</p>
+  </header>
+
+  <div class="tiles">
+    <div class="tile"><div class="v" style="color:var(--linde)">{{linde_pct}} %</div><div class="t">aller Straßenbäume sind Linden. Faustregel: höchstens 20 % je Gattung.</div></div>
+    <div class="tile"><div class="v">0 von {{plr_bewertet}}</div><div class="t">Planungsräumen erfüllen die 10-20-30-Regel für Art, Gattung und Familie.</div></div>
+    <div class="tile"><div class="v" style="color:var(--o5)">{{alt_pct}} %</div><div class="t">der Bäume stehen seit 60 Jahren oder länger am Standort, {{alt_linde_unter_pct}} % davon Linden.</div></div>
+    <div class="tile"><div class="v">{{neu_linde_pct}} %</div><div class="t">Linden unter den seit 2015 gepflanzten Bäumen (älterer Bestand: {{alt_linde_pct}} %).</div></div>
+  </div>
+
+  <div class="row" style="grid-template-columns:1.32fr 1fr">
+    <div class="card" style="padding:5mm">
+      <img src="../img/stadt_punktkarte_poster.jpg" alt="">
+      <div class="legend" style="padding:0 3mm"><span><span class="sw" style="background:var(--linde)"></span>Linde (Tilia)</span><span><span class="sw" style="background:var(--ahorn)"></span>Ahorn (Acer)</span><span><span class="sw" style="background:var(--andere)"></span>alle anderen {{gattungen_andere}} Gattungen</span><span style="color:var(--ink2)">· jeder Punkt ein Straßenbaum</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:9mm">
+      <div class="card">
+        <p class="num">1 · Die Faustregel</p>
+        <h2>Berlin reißt alle drei Schwellen</h2>
+        <p>Für widerstandsfähige Stadtbaumbestände gilt als Daumenregel: höchstens 10 % einer Art, 20 % einer Gattung, 30 % einer Familie (Santamour 1990). Schädlinge und Krankheiten treffen oft eine ganze Art oder Gattung – je größer ihr Anteil, desto mehr Bäume fallen gleichzeitig aus.</p>
+        <div id="regel"></div>
+      </div>
+      <div class="card">
+      <p class="num">3 · Gepflanzt in Wellen</p>
+      <h2>Die Linden der Nachkriegszeit werden alt</h2>
+      <p>{{alt_n}} Bäume ({{alt_pct}} %) stehen seit 60 Jahren oder länger – das in Berlin angenommene durchschnittliche Höchstalter eines Straßenbaums. Unter den in den 1940er- und 50er-Jahren gepflanzten ist jeder zweite eine Linde.</p>
+      <div id="dekaden"></div>
+      <div class="legend"><span><span class="sq" style="background:var(--linde)"></span>Linde</span><span><span class="sq" style="background:var(--ahorn)"></span>Ahorn</span><span><span class="sq" style="background:var(--andere)"></span>andere</span><span style="color:var(--ink2)">· heutiger Bestand nach Pflanzjahrzehnt; gefällte Bäume fehlen</span></div>
+    </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="maps">
+      <div><h3>Anteil der häufigsten Gattung</h3><div id="m_dom"></div><div class="legend" id="l_dom"></div></div>
+      <div><h3>Welche Gattung führt?</h3><div id="m_gat"></div><div class="legend" id="l_gat"></div></div>
+      <div><h3>Bäume ≥ 60 Jahre am Standort</h3><div id="m_alt"></div><div class="legend" id="l_alt"></div></div>
+      <div><p class="num">2 · Kiez für Kiez</p><p>In {{plr_ueber20}} von {{plr_bewertet}} Planungsräumen stellt eine Gattung mehr als 20 % der Straßenbäume, in {{plr_ueber50}} mehr als die Hälfte. Spitzenreiter: Reuterplatz (Neukölln) mit {{reuter_pct}} % Linden.</p><p class="num" style="margin-top:4mm">Wo jetzt Weichen gestellt werden</p><h2 style="font-size:20pt">{{plr_doppel}} Planungsräume mit doppeltem Erneuerungsdruck</h2><p>Eine Gattung stellt mehr als die Hälfte der Straßenbäume <i>und</i> über 40 % stehen seit mindestens 60 Jahren (rechte Karte, schwarz umrandet). Hier wird bald viel ersetzt – die Chance, gezielt vielfältiger nachzupflanzen.</p><p class="sub">Karten je LOR-Planungsraum (542); hell: weniger als 50 Straßenbäume, nicht bewertet.</p></div>
+    </div>
+  </div>
+
+  <div class="row" style="grid-template-columns:1fr 1fr">
+    <div class="card">
+      <p class="num">4 · Der Wandel hat begonnen</p>
+      <h2>Berlin pflanzt vielfältiger – der Bestand ist träge</h2>
+      <div id="wandel"></div>
+      <div class="legend"><span><span class="sw" style="background:#fff;border:2px solid #8a8a8a"></span>Bestand vor 2015</span><span><span class="sw" style="background:var(--ink)"></span>gepflanzt 2015–2026 ({{neu_n}} Bäume)</span></div>
+      <div class="callout"><b>Gedankenexperiment:</b> Würden alle {{alt_n}} Bäume ab 60 Jahren im heutigen Mix ersetzt, läge der Lindenanteil noch bei <b>{{wenn_linde_pct}} %</b>.</div>
+    </div>
+    <div class="kiez" id="kieze"></div>
+  </div>
+
+  <div class="foot">
+    <div><b>Daten:</b> Baumbestand Berlin – [WFS], Layer strassenbaeume, Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt (dl-de/zero-2.0), daten.berlin.de/datensaetze/baumbestand-berlin-wfs-48ad3a23 · Amt für Statistik Berlin-Brandenburg / Lebensweltlich orientierte Räume (LOR) (01.01.2021) (CC BY 3.0 DE), daten.berlin.de/datensaetze/lebensweltlich-orientierte-raume-lor-01-01-2021-wfs-34c86848 · <b>Methode:</b> Punkt-in-Polygon-Zuordnung aller Bäume zu Planungsräumen; Art = Gattung + Artepitheton (Sorten zusammengefasst); Standalter = 2026 − Pflanzjahr; Planungsräume mit weniger als 50 Bäumen nicht bewertet. Nur Straßenbäume; Park- und Privatbäume nicht enthalten. · <b>Quellen:</b> Santamour (1990), Proc. 7th METRIA Conf.; berlin.de (Höchstalter 60 Jahre). · Poster und Daten CC BY 4.0, Code MIT. KI-Hinweis: Bei Code und Textentwürfen wurde ein KI-Assistent (Claude) unterstützend eingesetzt; alle Zahlen sind per Code aus den Originaldaten nachprüfbar.</div>
+    <div><b>Interaktive Karte, alle 542 Planungsräume, Daten &amp; Code:</b><div class="url">{{site_url}}</div><div style="margin-top:3mm">{{autor}} · Open-Data-Ideenwettbewerb Berlin 2026/27</div></div>
+  </div>
+</div>
+<script>
+const PLR=/*__PLR__*/null,DEK=/*__DEK__*/null,NEU=/*__NEU__*/null,KIEZE=/*__KIEZE__*/null;
+const NS='http://www.w3.org/2000/svg';function el(t,a={},p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const pct=(v,d=0)=>(v*100).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d})+' %';
+const fmt=new Intl.NumberFormat('de-DE');
+/* Regel */
+(function(){const rows=[['Art: Winterlinde',/*__ART__*/0,.10],['Gattung: Linde',/*__GAT__*/0,.20],['Familie: Malvengewächse',/*__FAM__*/0,.30]];
+ const W=1000,rh=54,L=250,R=90,H=rows.length*rh+34,s=el('svg',{viewBox:`0 0 ${W} ${H}`});const x=v=>L+(W-L-R)*v/.4;
+ [0,.1,.2,.3,.4].forEach(t=>{el('line',{x1:x(t),x2:x(t),y1:4,y2:H-28,stroke:css('--hair')},s);el('text',{x:x(t),y:H-6,'text-anchor':'middle','font-size':17,fill:css('--ink2')},s).textContent=(t*100)+' %'});
+ rows.forEach((r,i)=>{const y=8+i*rh;el('text',{x:0,y:y+26,'font-size':20,fill:css('--ink')},s).textContent=r[0];
+  el('rect',{x:L,y:y+10,width:x(r[1])-L,height:24,rx:4,fill:css('--linde')},s);el('text',{x:x(r[1])+8,y:y+29,'font-size':20,'font-weight':700},s).textContent=pct(r[1],1);
+  el('line',{x1:x(r[2]),x2:x(r[2]),y1:y+2,y2:y+42,stroke:css('--ink'),'stroke-width':4},s);el('text',{x:x(r[2]),y:y+57,'text-anchor':'middle','font-size':15,fill:css('--ink2')},s).textContent='Schwelle '+(r[2]*100)+' %'});
+ document.getElementById('regel').appendChild(s)})();
+/* Karten */
+(function(){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;PLR.features.forEach(f=>f.geometry.coordinates.forEach(p=>p[0].forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)})));
+ const S=['--s1','--s2','--s3','--s4','--s5','--s6'].map(css),O=['--o1','--o2','--o3','--o4','--o5','--o6'].map(css);
+ const bin=(v,b)=>{for(let i=b.length-1;i>=0;i--)if(v>=b[i])return i;return 0};
+ const dstr=f=>f.geometry.coordinates.map(p=>p.map(r=>'M'+r.map(([x,y])=>(x-x0+200)+','+(y1-y+200)).join('L')+'Z').join('')).join('');
+ const D=PLR.features.map(dstr);
+ function map(id,col,outl){const s=el('svg',{viewBox:`0 0 ${x1-x0+400} ${y1-y0+400}`});
+  PLR.features.forEach((f,i)=>{const q=f.properties;el('path',{d:D[i],fill:q.bewertet?col(q):css('--leer'),stroke:'#fff','stroke-width':22,'fill-rule':'evenodd'},s)});
+  if(outl)PLR.features.forEach((f,i)=>{const q=f.properties;if(q.bewertet&&q.top_gattung_anteil>.5&&q.anteil_ueber_60_jahre>.4){el('path',{d:D[i],fill:'none',stroke:'#fff','stroke-width':300},s);el('path',{d:D[i],fill:'none',stroke:css('--ink'),'stroke-width':150},s)}});
+  document.getElementById(id).appendChild(s)}
+ map('m_dom',q=>S[bin(q.top_gattung_anteil,[0,.2,.3,.4,.5,.7])]);
+ map('m_gat',q=>q.top_gattung==='Tilia'?css('--linde'):q.top_gattung==='Acer'?css('--ahorn'):css('--andere'));
+ map('m_alt',q=>O[bin(q.anteil_ueber_60_jahre||0,[0,.1,.2,.3,.4,.5])],true);
+ const lab=['< 20 %','20–30','30–40','40–50','50–70','> 70 %'],la=['< 10 %','10–20','20–30','30–40','40–50','> 50 %'];
+ document.getElementById('l_dom').innerHTML=lab.map((l,i)=>`<span><span class="sq" style="background:${S[i]}"></span>${l}</span>`).join('');
+ document.getElementById('l_gat').innerHTML=`<span><span class="sq" style="background:${css('--linde')}"></span>Linde ({{plr_linde}})</span><span><span class="sq" style="background:${css('--ahorn')}"></span>Ahorn ({{plr_ahorn}})</span><span><span class="sq" style="background:${css('--andere')}"></span>andere ({{plr_andere}})</span>`;
+ document.getElementById('l_alt').innerHTML=la.map((l,i)=>`<span><span class="sq" style="background:${O[i]}"></span>${l}</span>`).join('');})();
+/* Dekaden */
+(function(){const data=DEK.filter(d=>d.dekade>=1900),W=900,H=255,L=70,R=6,T=10,B=36,s=el('svg',{viewBox:`0 0 ${W} ${H}`});const bw=(W-L-R)/data.length,y=v=>T+(H-T-B)*(1-v/80000);
+ const pat=el('pattern',{id:'h',width:9,height:9,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},el('defs',{},s));el('rect',{width:9,height:9,fill:'#f6efe9'},pat);el('line',{x1:0,y1:0,x2:0,y2:9,stroke:'#e9d6c6','stroke-width':3},pat);
+ el('rect',{x:L,y:T,width:bw*6.7,height:H-T-B,fill:'url(#h)'},s);el('text',{x:L+10,y:T+24,'font-size':19,'font-weight':650,fill:css('--o5')},s).textContent='heute ≥ 60 Jahre am Standort';
+ [0,20000,40000,60000,80000].forEach(t=>{el('line',{x1:L,x2:W-R,y1:y(t),y2:y(t),stroke:t?css('--hair'):css('--axis')},s);el('text',{x:L-8,y:y(t)+6,'text-anchor':'end','font-size':16,fill:css('--ink2')},s).textContent=fmt.format(t)});
+ data.forEach((d,i)=>{let a=0;[['anzahl_linde','--linde'],['anzahl_ahorn','--ahorn'],['anzahl_andere','--andere']].forEach(([k,c])=>{const v=d[k],y0=y(a),y1=y(a+v);a+=v;el('rect',{x:L+i*bw+bw*.13,y:y1,width:bw*.74,height:Math.max(0,y0-y1-2),fill:css(c),rx:2},s)});
+  el('text',{x:L+i*bw+bw/2,y:H-10,'text-anchor':'middle','font-size':15,fill:css('--ink2')},s).textContent=d.dekade===2020?'2020–26':"'"+String(d.dekade).slice(2)+'er'});
+ document.getElementById('dekaden').appendChild(s)})();
+/* Wandel */
+(function(){const rows=NEU.slice(0,9),W=900,rh=31,L=250,R=120,T=6,H=rows.length*rh+T+30,s=el('svg',{viewBox:`0 0 ${W} ${H}`});const x=v=>L+(W-L-R)*v/.4;
+ [0,.1,.2,.3,.4].forEach(t=>{el('line',{x1:x(t),x2:x(t),y1:0,y2:H-26,stroke:t===.2?css('--ink2'):css('--hair'),'stroke-dasharray':t===.2?'6 5':''},s);el('text',{x:x(t),y:H-4,'text-anchor':'middle','font-size':16,fill:css('--ink2')},s).textContent=(t*100)+' %'});
+ rows.forEach((r,i)=>{const y=T+i*rh+rh/2;el('text',{x:0,y:y+6,'font-size':19},s).textContent=r.deutsch;el('line',{x1:x(r.vor),x2:x(r.ab),y1:y,y2:y,stroke:'#9a9a9a','stroke-width':2.5},s);
+  el('circle',{cx:x(r.vor),cy:y,r:8,fill:'#fff',stroke:'#8a8a8a','stroke-width':2.5},s);el('circle',{cx:x(r.ab),cy:y,r:8.5,fill:r.gattung==='Tilia'?css('--linde'):r.gattung==='Acer'?css('--ahorn'):css('--ink')},s);
+  el('text',{x:Math.max(x(r.vor),x(r.ab))+14,y:y+6,'font-size':16,fill:css('--ink2')},s).textContent=pct(r.vor,1)+' → '+pct(r.ab,1)});
+ document.getElementById('wandel').appendChild(s)})();
+/* Kieze */
+KIEZE.forEach(k=>document.getElementById('kieze').insertAdjacentHTML('beforeend',`<div class="kc"><img src="../img/kiez_${k.bild}.jpg" alt=""><div class="b"><p class="tag">${k.tag}</p><h3>${k.plr_name}</h3><p class="bz">${k.bezirk} · ${fmt.format(k.baeume)} Bäume · ${k.gattungen} Gattungen</p><p><span class="big">${pct(k.top_gattung_anteil)}</span> ${k.satz}</p></div></div>`));
+</script>
+</body>
+</html>
